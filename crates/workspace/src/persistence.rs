@@ -3192,7 +3192,6 @@ mod tests {
     };
     use gpui::TaskExt;
 
-    use gpui::AppContext as _;
     use language::Point;
     use pretty_assertions::assert_eq;
     use project::{
