@@ -90,6 +90,8 @@ pub struct FakeGitRepositoryState {
     pub fetches: Arc<Mutex<Vec<FetchOptions>>>,
     pub commit_template: Option<GitCommitTemplate>,
     pub blob_read_gate: Option<FakeBlobReadGate>,
+    /// Keyed by `(base, target)`.
+    pub range_diffs: HashMap<(String, String), git::repository::CommitDiff>,
 }
 
 impl FakeGitRepositoryState {
@@ -123,6 +125,7 @@ impl FakeGitRepositoryState {
             stash_entries: Default::default(),
             fetches: Arc::default(),
             commit_template: None,
+            range_diffs: Default::default(),
         }
     }
 }
@@ -309,6 +312,24 @@ impl GitRepository for FakeGitRepository {
             })
         }
         .boxed()
+    }
+
+    fn load_range_diff(
+        &self,
+        base: String,
+        target: String,
+        _cx: AsyncApp,
+    ) -> BoxFuture<'_, Result<git::repository::CommitDiff>> {
+        self.with_state_async(false, move |state| {
+            Ok(state
+                .range_diffs
+                .get(&(base, target))
+                .cloned()
+                .unwrap_or(git::repository::CommitDiff {
+                    files: Vec::new(),
+                    is_shallow_boundary: false,
+                }))
+        })
     }
 
     fn set_index_text(

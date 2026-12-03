@@ -6,6 +6,7 @@ use crate::{
         self, CompareWithBranch, DeployBranchDiff, ProjectDiff, ReviewDiff,
         render_send_review_to_agent_button,
     },
+    range_diff_view::{self, WORKING_TREE_TARGET},
 };
 use agent_settings::AgentSettings;
 use anyhow::{Context as _, Result, anyhow};
@@ -164,8 +165,7 @@ impl BranchDiff {
         let on_select = Arc::new({
             let repository = repository.clone();
             let workspace = workspace_handle.clone();
-            move |branch: git::repository::Branch, window: &mut Window, cx: &mut App| {
-                let base_ref: SharedString = branch.name().to_owned().into();
+            move |base_ref: SharedString, window: &mut Window, cx: &mut App| {
                 workspace
                     .update(cx, |workspace, cx| {
                         Self::deploy_branch_diff_with_base_ref(
@@ -782,6 +782,15 @@ impl Render for BranchDiffToolbar {
                 .is_some_and(|display_diff| display_diff.entity_id() == buffers.entity_id())
         });
         let view_for_picker = branch_diff.downgrade();
+        let target_picker = repository.clone().map(|repository| {
+            range_diff_view::range_picker(
+                range_diff_view::RangeSide::Target,
+                base_ref.clone(),
+                WORKING_TREE_TARGET.into(),
+                repository,
+                workspace.clone(),
+            )
+        });
 
         let is_multibuffer_empty = branch_diff
             .read(cx)
@@ -816,10 +825,7 @@ impl Render for BranchDiffToolbar {
                         let repository_for_select = repository.clone();
                         let project = project.clone();
                         let on_select = Arc::new(
-                            move |branch: git::repository::Branch,
-                                  window: &mut Window,
-                                  cx: &mut App| {
-                                let base_ref: SharedString = branch.name().to_owned().into();
+                            move |base_ref: SharedString, window: &mut Window, cx: &mut App| {
                                 if uses_display_diff {
                                     let Some(repository) = repository_for_select.clone() else {
                                         return;
@@ -867,6 +873,7 @@ impl Render for BranchDiffToolbar {
                         Tooltip::text("Select Base Branch"),
                     ),
             )
+            .children(target_picker)
             .when(show_review_button, |this| {
                 let focus_handle = focus_handle.clone();
                 this.child(Divider::vertical()).child(
