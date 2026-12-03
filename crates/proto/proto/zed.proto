@@ -527,7 +527,8 @@ message Envelope {
     ResolveGlobalSkillPath resolve_global_skill_path = 502;
     ResolveGlobalSkillPathResponse resolve_global_skill_path_response = 503;
     ApplyGlobalSkillFileOperation apply_global_skill_file_operation = 504;
-    LoadRangeDiff load_range_diff = 505; // current max
+    LoadRangeDiff load_range_diff = 505;
+    GitCheckoutDetached git_checkout_detached = 506; // current max
   }
 
   reserved 87 to 88;
