@@ -1972,7 +1972,8 @@ impl GitGraph {
 
     /// Orders `%D` decorations by how useful they are as a commit's label: the
     /// checked-out branch, local branches, remote branches a local branch
-    /// tracks, other remote branches, then tags.
+    /// tracks, other branches, then tags. Refs missing from `branch_list`
+    /// rank as other branches, since the list may still be loading.
     fn ranked_ref_names(
         ref_names: &[SharedString],
         head_branch_name: &Option<SharedString>,
@@ -1996,7 +1997,7 @@ impl GitGraph {
                 .iter()
                 .any(|branch| branch.ref_name.as_ref() == remote_ref_name);
             if !is_remote_branch {
-                return 5;
+                return 3;
             }
             let is_tracked = branch_list.iter().any(|branch| {
                 branch
