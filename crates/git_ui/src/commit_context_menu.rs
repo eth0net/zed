@@ -2,8 +2,7 @@ use crate::{commit_view::CommitView, create_tag_at_commit, range_diff_view::Rang
 use git::Oid;
 use gpui::{
     Action, ClipboardItem, Entity, FocusHandle, KeyContext, PromptLevel, SharedString, WeakEntity,
-    Window,
-    actions,
+    Window, actions,
 };
 use project::{GIT_COMMAND_TASK_TAG, git_store::Repository};
 
