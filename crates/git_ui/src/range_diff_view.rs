@@ -266,6 +266,7 @@ impl RangeDiffView {
                         &repository,
                         &project,
                         &language_registry,
+                        false,
                         cx,
                     )
                     .await?;
