@@ -43,8 +43,8 @@ use git::{
         CreateWorktreeTarget, DiffStatType, DiffType, FetchOptions, FileHistoryChangedFileSets,
         GitAccess, GitCommitTemplate, GitRepository, InitialGraphCommitData, LogOrder, LogSource,
         PushOptions, Remote, RemoteCommandOutput, RepoPath, ResetMode, SearchCommitArgs,
-        TagDetails,
-        UpstreamTrackingStatus, Worktree as GitWorktree, delete_branch_flag, is_binary_content,
+        TagDetails, UpstreamTrackingStatus, Worktree as GitWorktree, delete_branch_flag,
+        is_binary_content,
     },
     stash::{GitStash, StashEntry},
     status::{
