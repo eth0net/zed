@@ -2299,6 +2299,7 @@ mod tests {
                     project,
                     workspace_entity,
                     options,
+                    None,
                     window,
                     cx,
                 )
