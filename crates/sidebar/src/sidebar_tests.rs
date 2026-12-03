@@ -18213,7 +18213,6 @@ async fn test_drag_project_header_onto_another(cx: &mut TestAppContext) {
     );
 }
 
-
 #[derive(Debug, PartialEq)]
 enum FocusedRegion {
     TitleBar,
