@@ -1,7 +1,8 @@
 use crate::{commit_view::CommitView, create_tag_at_commit};
 use git::Oid;
 use gpui::{
-    Action, ClipboardItem, Entity, FocusHandle, PromptLevel, SharedString, WeakEntity, Window,
+    Action, ClipboardItem, Entity, FocusHandle, KeyContext, PromptLevel, SharedString, WeakEntity,
+    Window,
     actions,
 };
 use project::{GIT_COMMAND_TASK_TAG, git_store::Repository};
@@ -42,6 +43,7 @@ pub(crate) fn commit_context_menu(
     source: CommitContextMenuSource,
     ref_name: Option<SharedString>,
     focus_handle: FocusHandle,
+    key_context: Option<KeyContext>,
     repository: Option<WeakEntity<Repository>>,
     workspace: WeakEntity<Workspace>,
     window: &mut Window,
@@ -61,6 +63,9 @@ pub(crate) fn commit_context_menu(
 
     ContextMenu::build(window, cx, move |context_menu, _, _| {
         context_menu
+            .when_some(key_context.clone(), |menu, key_context| {
+                menu.parent_key_context(key_context)
+            })
             .context(focus_handle)
             .header(header)
             .entry("View Diff", Some(OpenCommitView.boxed_clone()), {
