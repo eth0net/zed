@@ -323,14 +323,12 @@ impl GitRepository for FakeGitRepository {
         _cx: AsyncApp,
     ) -> BoxFuture<'_, Result<git::repository::CommitDiff>> {
         self.with_state_async(false, move |state| {
-            Ok(state
-                .range_diffs
-                .get(&(base, target))
-                .cloned()
-                .unwrap_or(git::repository::CommitDiff {
+            Ok(state.range_diffs.get(&(base, target)).cloned().unwrap_or(
+                git::repository::CommitDiff {
                     files: Vec::new(),
                     is_shallow_boundary: false,
-                }))
+                },
+            ))
         })
     }
 
