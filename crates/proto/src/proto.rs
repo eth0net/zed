@@ -191,6 +191,8 @@ messages!(
     (LanguageServerLog, Foreground),
     (LanguageServerPromptRequest, Foreground),
     (LanguageServerPromptResponse, Foreground),
+    (ResourceApprovalRequest, Foreground),
+    (ResourceApprovalResponse, Foreground),
     (LanguageServerShowDocumentRequest, Background),
     (LeaveChannelBuffer, Background),
     (LeaveChannelChat, Foreground),
@@ -441,6 +443,9 @@ messages!(
     (KillKernel, Background),
     (GetRemoteProfilingData, Background),
     (GetRemoteProfilingDataResponse, Background),
+    (StageRemoteCommand, Background),
+    (StageRemoteCommandResponse, Background),
+    (ReleaseStagedCommand, Background),
 );
 
 request_messages!(
@@ -606,6 +611,7 @@ request_messages!(
     (GetPermalinkToLine, GetPermalinkToLineResponse),
     (FlushBufferedMessages, Ack),
     (LanguageServerPromptRequest, LanguageServerPromptResponse),
+    (ResourceApprovalRequest, ResourceApprovalResponse),
     (LanguageServerShowDocumentRequest, Ack),
     (GitGetBranches, GitBranchesResponse),
     (UpdateGitBranch, Ack),
@@ -685,6 +691,7 @@ request_messages!(
     (SpawnKernel, SpawnKernelResponse),
     (KillKernel, Ack),
     (GetRemoteProfilingData, GetRemoteProfilingDataResponse),
+    (StageRemoteCommand, StageRemoteCommandResponse),
 );
 
 lsp_messages!(
@@ -844,6 +851,7 @@ entity_messages!(
     GetFilePermalink,
     GetPermalinkToLine,
     LanguageServerPromptRequest,
+    ResourceApprovalRequest,
     LanguageServerShowDocumentRequest,
     GitGetBranches,
     UpdateGitBranch,
@@ -865,6 +873,7 @@ entity_messages!(
     ToggleLspLogs,
     GetDirectoryEnvironment,
     GetTerminalShell,
+    ReleaseStagedCommand,
     GetGlobalSkills,
     GlobalSkillsChanged,
     CreateGlobalSkill,
