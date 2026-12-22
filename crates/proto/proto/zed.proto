@@ -533,7 +533,9 @@ message Envelope {
     StageRemoteCommandResponse stage_remote_command_response = 508;
     ReleaseStagedCommand release_staged_command = 509;
     LoadRangeDiff load_range_diff = 510;
-    GitCheckoutDetached git_checkout_detached = 511; // current max
+    GitCheckoutDetached git_checkout_detached = 511;
+    GitTagDetails git_tag_details = 512;
+    GitTagDetailsResponse git_tag_details_response = 513; // current max
   }
 
   reserved 87 to 88;
