@@ -532,7 +532,8 @@ message Envelope {
     StageRemoteCommand stage_remote_command = 507;
     StageRemoteCommandResponse stage_remote_command_response = 508;
     ReleaseStagedCommand release_staged_command = 509;
-    LoadRangeDiff load_range_diff = 510; // current max
+    LoadRangeDiff load_range_diff = 510;
+    GitCheckoutDetached git_checkout_detached = 511; // current max
   }
 
   reserved 87 to 88;
